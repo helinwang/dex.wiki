@@ -1,5 +1,3 @@
-# A Low-latency High-throughput Decentralized Exchange
-
 **Contents**
 - Consensus Protocol
   - Why Dfinity Protocol
