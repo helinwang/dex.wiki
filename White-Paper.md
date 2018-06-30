@@ -6,7 +6,7 @@
   - Open Participation
 - Blockchain State
   - Account vs. UTXO
-  - Machine Engine
+  - Matching Engine
 - Light Client
 - Future Directions
   - Fast Sync
@@ -18,5 +18,7 @@
 DEX implemented the Dfinity consensus protocol from scratch, feel free to refer to the [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf) for more details.
 
 ## Why Dfinity Consensus Protocol
+
+
 
 ## High-Level Overview
