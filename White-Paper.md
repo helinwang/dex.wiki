@@ -5,10 +5,11 @@
   - High-Level Overview
   - Block Time and Time to Finalization
   - Open Participation
-- State
+- Blockchain State
   - Account vs UTXO
   - Machine Engine
 - Light Client
 - Future Directions
-  - Discard Finalized Blocks and Fast Sync
+  - Fast Sync
+  - Discard Finalized Blocks
   - Networking and Authentication Sharding
