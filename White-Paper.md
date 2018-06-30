@@ -2,10 +2,12 @@
 
 ## Contents
 - Consensus Protocol
+  - High-Level Overview
+  - Block Time and Time to Finalization
+  - Open Participation
 - State trie
   - Account vs UTXO
+- Light Client
 - Future Directions
   - Discard Finalized Blocks and Fast Sync
-  - Light Client
   - Networking and Authentication Sharding
-  - Consensus Protocol Open Participation
