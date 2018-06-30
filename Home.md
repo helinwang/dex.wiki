@@ -1,1 +1,1 @@
-Welcome to the DEX wiki!
+# Welcome to the DEX wiki!
