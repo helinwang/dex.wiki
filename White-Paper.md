@@ -1,4 +1,4 @@
-# A low-latency high-throughput decentralized exchange.
+# A Low-latency High-throughput Decentralized Exchange
 
 ## Contents
 - Consensus Protocol
