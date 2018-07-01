@@ -5,7 +5,7 @@
   - Open Participation
 - Blockchain State
   - Account vs. UTXO
-  - Concurrent Transactions
+  - Supporting Concurrent Transactions of a Single User
   - Matching Engine
 - Light Client
 - Future Directions
