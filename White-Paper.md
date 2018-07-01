@@ -7,7 +7,7 @@
   - Account vs. UTXO
   - Matching Engine
 - Future Directions
-  - Validation and Block Proposal Sharding
+  - Validation Sharding and Scalable on-chain Order Book
   - Light Client
   - Fast Sync
   - Discard Finalized Blocks
@@ -40,14 +40,14 @@ TODO
 
 # Future Directions
 
-## Validation and Block Proposal Sharding
+## Validation Sharding and Scalable on-chain Order Book
 
 Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's signature verification implementation can process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second. We will come nowhere close if there is no sharding involved.
 
-In the same time, sharding order matching is not easy, different trading pairs share state: the user could want to trade on the ETH_BTC pair after traded on BTC on the BTC_USDT pair. Given the complexity and [matching orders are extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching. However, updating account state is slow, that is a challenge.
+In the same time, sharding order matching is not easy, different trading pairs share state: the user could want to trade on the ETH_BTC pair after traded on BTC on the BTC_USDT pair. Given the complexity and [matching orders are extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching. However, another challenge is updating account state is slow.
 
-One powerful tool the Dfinity consensus notarization provides is once one notarized block is received, one has great confidence on the validity of the block. Otherwise, 400 (the group size) frozen deposits could be taken away as a punishment. We can actually all the transaction in the notarized block is valid - a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
+One powerful tool the Dfinity consensus protocol provides is once one notarized block is received, one has great confidence on the validity of the block. Otherwise, 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block is valid - a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
 
-We can partition the networking into multiple shards for transaction validation, each shard will go through block proposal, notarization same as the Dfinity consensus protocol. At last, the notarized blocks from each shard will be merged by a global notarization group, producing a global block.
+We can partition the networking into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for placing an order), each shard will go through the block proposal and the notarization process same as the Dfinity consensus protocol. At last, the notarized blocks from each shard will be merged by a global notarization group, producing a global block.
 
-Furthermore, the network can be sharded according to the trading pairs, on a given trading pair will only be proposed from a selected shard. The light client can simply observe the notarized block from the shard which contains the trading pair they care about. The light client does not have to download the entire state as well, it can simply trust the orders are valid, apply the order matching, and discard the executed orders and account updates it doesn't care. Only need to update its own account state.
+On interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its shard. The light client can simply observe the notarized block from the shard which contains the trading pair they care about. Furthermore, the light client does not have to maintain the entire blockchain state as well, it can simply trust the orders are valid, apply the order matching, and discard the executed orders and account updates it doesn't care. In this way, the user can have a real-time on-chain order book.
