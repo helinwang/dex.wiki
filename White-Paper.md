@@ -27,7 +27,7 @@ Finalization of the traditional blockchain system such as Bitcoin is likelihood 
 There are more advantages such as:
 
 - prefer consistency over availability
-- predictable block time than PoW systems
+- more predictable block time than PoW systems
 - eliminates selfish mining and nothing-at-stake attack
 
 For details, please refer to the Dfinity consensus paper.
