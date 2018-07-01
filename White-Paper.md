@@ -7,7 +7,7 @@
   - Account vs. UTXO
   - Matching Engine
 - Future Directions
-  - Validation Sharding and Scalable on-chain Order Book
+  - Validation Sharding and Scalable On-chain Order Book
   - Light Client
   - Fast Sync
   - Discard Finalized Blocks
@@ -40,7 +40,7 @@ TODO
 
 # Future Directions
 
-## Validation Sharding and Scalable on-chain Order Book
+## Validation Sharding and Scalable On-chain Order Book
 
 Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's signature verification implementation can process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second. We will come nowhere close if there is no sharding involved.
 
