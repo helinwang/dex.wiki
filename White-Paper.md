@@ -7,11 +7,11 @@
   - Account vs. UTXO
   - Supporting Concurrent Transactions of a Single User
   - Matching Engine
-- Light Client
 - Future Directions
   - Fast Sync
   - Discard Finalized Blocks
   - Networking and Authentication Sharding
+  - Light Client
 
 # Consensus Protocol
 
