@@ -5,7 +5,8 @@
   - Open Participation
 - Blockchain State
   - Account vs. UTXO
-  - Matching Engine
+  - Concurrent Orders
+  - On-Chain Matching Engine
 - Future Directions
   - Validation Sharding and Scalable On-chain Order Book
   - Light Client
@@ -36,7 +37,13 @@ For details, please refer to the Dfinity consensus paper.
 TODO
 
 # Blockchain State
-TODO
+Similar to Ethereum, DEX is account based, it uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state.
+
+## Account vs. UTXO
+
+## Concurrent Orders
+
+## On-Chain Matching Engine
 
 # Future Directions
 
