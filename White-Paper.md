@@ -30,3 +30,15 @@ There are more advantages such as more predictable block time than PoW systems, 
 ## High-Level Overview
 
 ## Open participation
+
+# Blockchain State
+  ## Account vs. UTXO
+  ## Supporting Concurrent Transactions of a Single User
+  ## Matching Engine
+
+# Light Client
+
+# Future Directions
+  # Fast Sync
+  # Discard Finalized Blocks
+  # Networking and Authentication Sharding
