@@ -34,10 +34,12 @@ There are more advantages especially well suited for exchange such as:
 For details, please refer to the Dfinity consensus paper.
 
 ## High-Level Overview
-TODO
+
+## Open Participation
 
 # Blockchain State
-Similar to Ethereum, DEX is account based, it uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state.
+
+Similar to Ethereum, DEX is account based, it uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state. Merkle Patricia Trie is a modified trie providing O(log(n)) efficiency for inserts, lookups, and deletes. At the same time, very efficient to calculate the state root hash.
 
 ## Account vs. UTXO
 
