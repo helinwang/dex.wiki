@@ -6,11 +6,11 @@
 - Blockchain State
   - Account vs. UTXO
   - Matching Engine
-- Light Client
 - Future Directions
+  - Validation Sharding
   - Fast Sync
   - Discard Finalized Blocks
-  - Networking and Authentication Sharding
+  - Light Client
 
 # Consensus Protocol
 
@@ -33,3 +33,13 @@ There are more advantages especially well suited for exchange such as:
 For details, please refer to the Dfinity consensus paper.
 
 ## High-Level Overview
+TODO
+
+# Blockchain State
+TODO
+
+# Future Directions
+
+## Validation Sharding
+
+Signature validation is very CPU heavy
