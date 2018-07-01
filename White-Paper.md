@@ -2,7 +2,6 @@
 - Consensus Protocol
   - Why Dfinity Protocol
   - High-Level Overview
-  - Block Time and Time to Finalization
   - Open Participation
 - Blockchain State
   - Account vs. UTXO
