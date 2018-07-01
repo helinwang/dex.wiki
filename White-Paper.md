@@ -25,6 +25,6 @@ The slow block time comes from the fact that there are too many block producers,
 
 The finalized block will never reorganize. Finalization of the traditional blockchain system such as Bitcoin is likelihood based - there is always a small probability for reorg however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation happens when there is only one notarized block produced in the round, which is likely.
 
-Proof of work does not have a stable block time, reducing the user experience.
+There are more advantages such as more predictable block time than PoW systems, eliminated selfish mining and nothing-at-stake attack. For details, please refer to the Dfinity consensus paper.
 
 ## High-Level Overview
