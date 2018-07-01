@@ -42,4 +42,4 @@ TODO
 
 ## Validation Sharding
 
-Signature validation is very CPU heavy
+Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's C ESCDA signature verification can only process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second.
