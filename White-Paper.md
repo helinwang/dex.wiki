@@ -37,9 +37,13 @@ For details, please refer to the Dfinity consensus paper.
 
 ## Open Participation
 
+The consensus protocol is defined for a permissioned participation model, anyone can acquire the permission with a chosen kind of Sybil resistance. For the exchange use case, it's most suitable to use the proof of frozen fund as the Sybil resistance method.
+
+Any node can register itself on the blockchain with the proof of frozen fund. But the consensus protocol runs with groups, so the blockchain should be able to form new groups over time as a safety requirement. A group is identified by its group public key. There is no group secret key, instead, each group members owns the group secret key share. A Distributed Key Generation (DKG) protocol can be used to set up a new group. I have implemented a prototype of DKG in a separate repo.
+
 # Blockchain State
 
-Similar to Ethereum, DEX is account based, it uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state. Merkle Patricia Trie is a modified trie providing O(log(n)) efficiency for inserts, lookups, and deletes. At the same time, very efficient to calculate the state root hash.
+Similar to Ethereum, DEX is account based. It uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state. Merkle Patricia Trie is a modified trie providing O(log(n)) efficiency for inserts, lookups, and deletes. At the same time, very efficient in calculating the state root hash.
 
 ## Account vs. UTXO
 
