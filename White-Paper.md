@@ -8,9 +8,9 @@
   - Matching Engine
 - Future Directions
   - Validation Sharding
+  - Light Client
   - Fast Sync
   - Discard Finalized Blocks
-  - Light Client
 
 # Consensus Protocol
 
@@ -42,4 +42,10 @@ TODO
 
 ## Validation Sharding
 
-Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's C ESCDA signature verification can only process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second.
+Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's signature verification implementation can process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second. We will come nowhere close if there is no sharding involved.
+
+In the same time, sharding order matching is not easy, different trading pairs share state: the user could want to trade on the ETH_BTC pair after traded on BTC on the BTC_USDT pair. Given the complexity and [matching orders are extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching. However, updating account state is slow, that is a challenge.
+
+One powerful tool the Dfinity consensus notarization provides is once one notarized block is received, one has great confidence on the validity of the block. Otherwise, 400 (the group size) frozen deposits could be taken away as a punishment. We can actually all the transaction in the notarized block is valid - a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
+
+## Light Client
