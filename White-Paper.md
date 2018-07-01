@@ -39,6 +39,6 @@ There are more advantages such as more predictable block time than PoW systems, 
 # Light Client
 
 # Future Directions
-  # Fast Sync
-  # Discard Finalized Blocks
-  # Networking and Authentication Sharding
+  ## Fast Sync
+  ## Discard Finalized Blocks
+  ## Networking and Authentication Sharding
