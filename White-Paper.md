@@ -4,7 +4,7 @@
   - High-Level Overview
   - Open Participation
 - Blockchain State
-  - Account vs. UTXO
+  - Account vs. Unspent Transaction Output
   - Concurrent Orders
   - On-Chain Matching Engine
 - Future Directions
@@ -43,9 +43,11 @@ Any node can register itself on the blockchain with the proof of frozen fund. Bu
 
 # Blockchain State
 
-Similar to Ethereum, DEX is account based. It uses the [Merkle Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state. Merkle Patricia Trie is a modified trie providing O(log(n)) efficiency for inserts, lookups, and deletes. At the same time, very efficient in calculating the state root hash.
+Similar to Ethereum, DEX is account based. It uses the [Patricia Trie](https://github.com/ethereum/wiki/wiki/Patricia-Tree) to save the blockchain state. The Patricia Trie is a modified trie providing O(log(n)) efficiency for inserts, lookups, and deletes. At the same time, very efficient in calculating the state root hash.
 
-## Account vs. UTXO
+## Account vs. Unspent Transaction Output
+
+Different from the account based architecture, unspent transaction output (UTXO) is another kind of very popular blockchain architecture. It is used by the currency coins such as Bitcoin. It is a very elegant and natural solution for currencies as it mimics the way we track balance on a ledger. The replay attack is prevented by default: a spent transaction output cannot be spent again. In comparison, the account based solution needs a nonce variable per account. Each transaction will have a nonce value. The transaction is valid only if the two nonce values match. Applying the transaction will cause the account nonce increment, so the transaction cannot be spent again.
 
 ## Concurrent Orders
 
