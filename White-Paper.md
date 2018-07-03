@@ -10,6 +10,7 @@
   - Light Client
   - Fast Sync
   - Discard Finalized Blocks
+  - P2P Network That Supports Unicast, Multicast and Broadcast
 
 # Consensus Protocol
 
