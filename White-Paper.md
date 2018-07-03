@@ -21,17 +21,9 @@ DEX implemented the Dfinity consensus protocol from scratch, feel free to refer 
 
 Fast block time and quick time to finalization are crucial for the exchange's user experience. Binance's "block time" and "time to finalization" are instant - the result of sound engineering and centralized service. How can a decentralized exchange match the high expectation set by the centralized exchanges?
 
-The slow block time comes from the fact that there are too many block producers, the block time cannot be reduced to very low. Otherwise, there will be too many forks. A simple approach is to select a very few numbers of block producers collectively run a consensus protocol. In my opinion, this introduces severe centralization risks. In comparison, Dfinity contains a decentralized random beacon, generating a stream of outputs over time. Everyone can participate in the block producing, but at each round, only a subset of nodes are selected by the random beacon to produce the block.
+The slow block time comes from the fact that there are too many block producers. The block time cannot be reduced to very low. Otherwise, there will be too many forks. To reduce the numbers of block producers, a simple solution is to delegate the block producing right to a small group, which collectively run a Byzantine fault tolerance (BFT) algorithm. This introduces centralization risk, exacerbated by the fact that BFT algorithm is interactive so that the group size cannot be too big. Dfinity has a fast block time (1s in their private testnet) but without these centralization risks.
 
-Finalization of the traditional blockchain system such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round. Near instance finalization is very important for the user experience - the user would not want to execute an order and only to find out the next day that the order execution was reverted.
-
-There are more advantages especially well suited for exchange such as:
-
-- prefer consistency over availability
-- more predictable block time than PoW systems
-- eliminates selfish mining and nothing-at-stake attack
-
-For details, please refer to the Dfinity consensus paper.
+Finalization of the proof of work systems such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round.
 
 ## High-Level Overview
 
