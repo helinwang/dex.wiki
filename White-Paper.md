@@ -3,9 +3,9 @@
   - Why Dfinity Protocol
   - High-Level Overview
   - Open Participation
+  - Other Advantages
 - Blockchain State
   - Account vs. Unspent Transaction Output
-  - Concurrent Orders
   - On-Chain Matching Engine
 - Future Directions
   - Validation Sharding and Scalable On-chain Order Book
@@ -41,24 +41,23 @@ This is possible because threshold BLS signature scheme is used. The t-of-n BLS 
 
 As mathematically proven in the paper, 400 is a group size that provides a very high level of safety confidence. The BLS threshold signature is viable because it's non-interactive, no multiple rounds of communication are required. Everyone broadcast its signature share, anyone with the threshold number of signature shares can recover the group signature.
 
-
 ### Other Advantages
 
 There are more advantages especially well suited for exchange such as:
 
-- prefer consistency over availability: if the optic fibers between America and Asia are cut off, the exchange goes into "maintenance" rather than split into two exchanges.
+- Prefer consistency over availability: if the optic fibers between America and Asia are cut off, the exchange goes into "maintenance" rather than split into two exchanges.
 
-- more predictable block time than PoW systems: next block does not come from random guessing.
+- More predictable block time than PoW systems: next block does not come from random guessing.
 
-- eliminates selfish mining and nothing-at-stake attack: blocks cannot be withheld, only timely published can be notarized and built upon.
-
-Hope as of now, you are as interested with this consensus protocol as I am. For details, please refer to the Dfinity consensus [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
+- Eliminates selfish mining and nothing-at-stake attack: blocks cannot be withheld, only timely published can be notarized and built upon.
 
 ## Open Participation
 
-The consensus protocol is defined for a permissioned participation model, anyone can acquire the permission with a chosen kind of Sybil resistance. I think it's most suitable to use the proof of frozen fund as the Sybil resistance method for the decentralized exchange.
+The consensus protocol is defined for a permissioned participation model, anyone can acquire the permission with the chosen kind of Sybil resistance method. I think it's most suitable to use the proof of frozen fund as the Sybil resistance method for the decentralized exchange.
 
-Any node can register itself on the blockchain with the proof of frozen fund. But the consensus protocol runs with groups, so the blockchain should be able to form new groups over time as a safety requirement. A group is identified by its group public key. There is no group secret key, instead, each group members owns a group secret key share. A Distributed Key Generation (DKG) protocol can be used to set up a new group. I have implemented a DKG proof of concept in a separate repo.
+Any node can register itself on the blockchain with the proof of frozen fund. But the consensus protocol runs with groups, so new groups should be able to form as a safety requirement. A group is identified by its group public key. There is no group secret key, instead, each group members owns a group secret key share. A Distributed Key Generation (DKG) protocol can be used to set up a new group. I have implemented a DKG proof of concept in a separate repo.
+
+Hope as of now, you are as interested with this consensus protocol as I am. For details, please refer to the [Dfinity consensus paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
 
 # Blockchain State
 
@@ -66,13 +65,11 @@ Similar to Ethereum, DEX is account based. It uses the [Patricia Trie](https://g
 
 ## Account vs. Unspent Transaction Output
 
-Different from the account based architecture, unspent transaction output (UTXO) is another kind of very popular blockchain architecture. It is used by the currency coins such as Bitcoin. It is a very elegant and natural solution for currencies as it mimics the way we track balance on a ledger. The replay attack is prevented by default: a spent transaction output cannot be spent again. In comparison, the account based solution needs a nonce variable per account. Each transaction will have a nonce value. The transaction is valid only if the two nonce values match. Applying the transaction causes the account nonce increment, so the transaction cannot be spent again.
+Different from the account based architecture, unspent transaction output (UTXO) is another kind of very popular blockchain architecture. It is used by the currency coins such as Bitcoin. It is a very elegant and natural solution for currencies as it mimics the way we use paper bills. The replay attack is prevented by default: a spent transaction output cannot be spent again. In comparison, the account based solution needs a nonce variable per account. Each transaction will have a nonce value. The transaction is valid only if the two nonce values match. Applying the transaction causes the account's nonce increment, so the transaction cannot be spent again.
 
 Exchange requires complex functionality such as order matching and ICO. The UTXO architecture may not be a natural fit. For example, a single order could be filled over time but a transaction consuming and outputting UTXOs is atomic. I am sure there are solutions to the problems. However, maybe we need a more general way of expressing blockchain state transitions.
 
 In the account based architecture, Patricia Trie is a database that saves the blockchain states such as account balance and nonce. Transactions can be arbitrary functions that modify the database. DEX implements functions such as placing an order, issuing and sending token. From my experience, this model is easy for development and optimization since this database and transition mental model is what engineers familiar with. I did not implement ICO due to time constraint, but it would not be hard to implement with this model.
-
-## Concurrent Orders
 
 ## On-Chain Matching Engine
 
@@ -82,10 +79,10 @@ In the account based architecture, Patricia Trie is a database that saves the bl
 
 Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's signature verification implementation can process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second. We will come nowhere close if there is no sharding involved.
 
-In the same time, sharding order matching is not easy. Different trading pairs share state: the user could want to trade on the ETH_BTC pair after bought some BTC from the BTC_USDT pair. Given the complexity and [matching orders is extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching. However, another challenge is updating the account states is slow.
+At the same time, sharding order matching is not easy. Different trading pairs share state: USDT balance is shared between BTC_USDT and ETH_USDT pairs. Given the complexity and [matching orders is extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching.
 
 One powerful tool the Dfinity consensus protocol provides is once one notarized block is received, one has great confidence on the validity of the block. Otherwise, 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block is valid without validating each transaction - a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
 
-We can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for placing an order), each shard will go through the block proposal and the notarization process same as the Dfinity consensus protocol. At last, the notarized blocks from each shard will be merged by a global notarization group, producing a global block.
+We can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for placing an order), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized partial blocks from each shard will be merged by a global notarization group into a block.
 
-One interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its shard. The light client can observe the notarized block from the shard which handles the trading pair they care about, making the networking scalable for light clients. Furthermore, the light client does not have to maintain the entire blockchain state as well. It can simply trust the orders are valid, apply the order matching, and discard the executed orders and do not perform the account updates it doesn't care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a real-time on-chain order book.
+One interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized block from the shard which handles the trading pair they care about, making the networking scalable for light clients. Furthermore, the light client does not have to maintain the entire blockchain state as well. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a real-time on-chain order book.
