@@ -46,11 +46,13 @@ As mathematically proven in the paper, 400 is a group size that provides a very 
 
 There are more advantages especially well suited for exchange such as:
 
-- prefer consistency over availability
-- more predictable block time than PoW systems
-- eliminates selfish mining and nothing-at-stake attack
+- prefer consistency over availability: if the optic fibers between America and Asia are cut off, the exchange goes into "maintenance" rather than split into two exchanges.
 
-For details, please refer to the Dfinity consensus paper.
+- more predictable block time than PoW systems: next block does not come from random guessing.
+
+- eliminates selfish mining and nothing-at-stake attack: blocks cannot be withheld, only timely published can be notarized and built upon.
+
+Hope as of now, you are as interested with this consensus protocol as I am. For details, please refer to the Dfinity consensus [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
 
 ## Open Participation
 
