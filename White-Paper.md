@@ -27,10 +27,30 @@ Finalization of the proof of work systems such as Bitcoin is likelihood based - 
 
 ## High-Level Overview
 
+### Block Proposal and Block Notarization
+
 In Dfinity, every registered node can participate in producing blocks. But at each round, only a subset of the node produces the blocks. This greatly alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon. And only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period of time, it can know for sure that block proposal's chain is dead. Since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
 
 The notarization process may look similar to a consensus process, but it only tries to reach consensus if exactly one notarized block is produced. It explicitly allows multiple notarized blocks, the consensus is reached overtime. This is exactly why Dfinity can be so fast.
 
+### Random Beacon
+
+Random beacon is another core innovation, it generates one random value at each round, selecting the active random beacon generation group, block proposing group and the notarization group for this round. The random value is derived from the group signature of last round's random beacon generation group.
+
+This is possible because threshold BLS signature scheme is used. The t-of-n BLS threshold signature is unique, meaning whichever t signature out of a total of n signature shares is used to recover the group signature, the recovered signature will always be same and unique. Generating random number with threshold signature means that unless the majority of the group collude, no one can know the random number beforehand, and no one can forfeit the protocol knowing that the outcome is not in his favor.
+
+As mathematically proven in the paper, 400 is a group size that provides a very high level of safety confidence. The BLS threshold signature is viable because it's non-interactive, no multiple rounds of communication are required. Everyone broadcast its signature share, anyone with the threshold number of signature shares can recover the group signature.
+
+
+### Other Advantages
+
+There are more advantages especially well suited for exchange such as:
+
+- prefer consistency over availability
+- more predictable block time than PoW systems
+- eliminates selfish mining and nothing-at-stake attack
+
+For details, please refer to the Dfinity consensus paper.
 
 ## Open Participation
 
