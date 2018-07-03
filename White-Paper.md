@@ -2,8 +2,6 @@
 - Consensus Protocol
   - Why Dfinity Protocol
   - High-Level Overview
-  - Open Participation
-  - Other Advantages
 - Blockchain State
   - Account vs. Unspent Transaction Output
   - On-Chain Matching Engine
@@ -21,7 +19,7 @@ DEX implements the Dfinity consensus protocol from scratch, feel free to refer t
 
 Fast block time and quick time to finalization are crucial for the exchange's user experience. Binance's "block time" and "time to finalization" are instant - the result of sound engineering and centralized service. How can a decentralized exchange match the high expectation set by the centralized exchanges?
 
-The slow block time comes from the fact that there are too many block producers. The block time cannot be reduced to very low. Otherwise, there will be too many forks. To reduce the numbers of block producers, a simple solution is to delegate the block producing right to a small group, which collectively run a Byzantine fault tolerance (BFT) algorithm. This introduces centralization risk, exacerbated by the fact that BFT algorithm is interactive so that the group size cannot be too big. Dfinity has a fast block time (1s in their private testnet) but without these centralization risks.
+The slow block time comes from the fact that there are too many block producers. The block time cannot be reduced to very low. Otherwise, there will be too many forks. A simple solution is to delegate the block producing right to a small group, which collectively run a Byzantine fault tolerance (BFT) algorithm. Having selected nodes with special powers introduces centralization risk, exacerbated by the fact that BFT algorithm is interactive so that the group size cannot be too big. Dfinity has a fast block time (1s in their private testnet) but without these centralization risks.
 
 Finalization of the proof of work systems such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round.
 
@@ -29,9 +27,9 @@ Finalization of the proof of work systems such as Bitcoin is likelihood based - 
 
 ### Block Proposal and Block Notarization
 
-In Dfinity, every registered node can participate in producing blocks. But at each round, only a subset of the node produces the blocks. This greatly alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon. And only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period of time, it can know for sure that block proposal's chain is dead. Since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
+In Dfinity, every registered node can participate in producing blocks. But at each round, only a subset of the nodes produce the blocks, dramatically alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon, and only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period, it can know for sure that block proposal's chain is dead. Since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
 
-The notarization process may look similar to a consensus process, but it only tries to reach consensus if exactly one notarized block is produced. It explicitly allows multiple notarized blocks, the consensus is reached overtime. This is exactly why Dfinity can be so fast.
+The notarization process may look similar to a consensus process, but it only tries to reach consensus if precisely one notarized block is produced. It explicitly allows multiple notarized blocks, so the consensus is reached overtime. This is why Dfinity can be so fast.
 
 ### Random Beacon
 
@@ -40,6 +38,12 @@ Random beacon is another core innovation, it generates one random value at each 
 This is possible because threshold BLS signature scheme is used. The t-of-n BLS threshold signature is unique, meaning whichever t signature out of a total of n signature shares is used to recover the group signature, the recovered signature will always be same and unique. Generating random number with threshold signature means that unless the majority of the group collude, no one can know the random number beforehand, and no one can forfeit the protocol knowing that the outcome is not in his favor.
 
 As mathematically proven in the paper, 400 is a group size that provides a very high level of safety confidence. The BLS threshold signature is viable because it's non-interactive, no multiple rounds of communication are required. Everyone broadcast its signature share, anyone with the threshold number of signature shares can recover the group signature.
+
+### Open Participation
+
+The consensus protocol uses a permissioned participation model. Anyone can acquire the permission with the chosen kind of Sybil resistance method. I think it's most suitable to use the proof of frozen fund as the Sybil resistance method for the decentralized exchange.
+
+Any node can register itself on the blockchain with the proof of frozen fund. But the consensus protocol runs with groups, so new groups should be able to form as a safety requirement. The group public key identifies a group. There is no group secret key. Instead, each group members owns a group secret key share. A Distributed Key Generation (DKG) protocol can be used to set up a new group. I have implemented a DKG proof of concept in a separate repo.
 
 ### Other Advantages
 
@@ -51,13 +55,7 @@ There are more advantages especially well suited for exchange such as:
 
 - Eliminates selfish mining and nothing-at-stake attack: blocks cannot be withheld, only timely published can be notarized and built upon.
 
-## Open Participation
-
-The consensus protocol is defined for a permissioned participation model, anyone can acquire the permission with the chosen kind of Sybil resistance method. I think it's most suitable to use the proof of frozen fund as the Sybil resistance method for the decentralized exchange.
-
-Any node can register itself on the blockchain with the proof of frozen fund. But the consensus protocol runs with groups, so new groups should be able to form as a safety requirement. A group is identified by its group public key. There is no group secret key, instead, each group members owns a group secret key share. A Distributed Key Generation (DKG) protocol can be used to set up a new group. I have implemented a DKG proof of concept in a separate repo.
-
-Hope as of now, you are as interested with this consensus protocol as I am. For details, please refer to the [Dfinity consensus paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
+Hope now you are as interested with this consensus protocol as I am. For details, please refer to the [Dfinity consensus paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
 
 # Blockchain State
 
@@ -65,7 +63,7 @@ Similar to Ethereum, DEX is account based. It uses the [Patricia Trie](https://g
 
 ## Account vs. Unspent Transaction Output
 
-Different from the account based architecture, unspent transaction output (UTXO) is another kind of very popular blockchain architecture. It is used by the currency coins such as Bitcoin. It is a very elegant and natural solution for currencies as it mimics the way we use paper bills. The replay attack is prevented by default: a spent transaction output cannot be spent again. In comparison, the account based solution needs a nonce variable per account. Each transaction will have a nonce value. The transaction is valid only if the two nonce values match. Applying the transaction causes the account's nonce increment, so the transaction cannot be spent again.
+Different from the account based architecture, unspent transaction output (UTXO) is another common blockchain architecture. The currency coins such as Bitcoin use it. It is an elegant and natural solution for currencies as it mimics the way we use paper bills. The replay attack is prevented: a spent transaction output cannot be consumed again. In comparison, the account based solution needs a nonce variable per account. Each transaction will have a nonce value. The transaction is valid only if the two nonce values match. Applying the transaction causes the account's nonce increment, so the transaction cannot be spent again.
 
 Exchange requires complex functionality such as order matching and ICO. The UTXO architecture may not be a natural fit. For example, a single order could be filled over time but a transaction consuming and outputting UTXOs is atomic. I am sure there are solutions to the problems. However, maybe we need a more general way of expressing blockchain state transitions.
 
