@@ -15,7 +15,7 @@
 
 # Consensus Protocol
 
-DEX implemented the Dfinity consensus protocol from scratch, feel free to refer to the [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf) for more details.
+DEX implements the Dfinity consensus protocol from scratch, feel free to refer to the [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf) for more details.
 
 ## Why Dfinity Consensus Protocol
 
@@ -26,6 +26,11 @@ The slow block time comes from the fact that there are too many block producers.
 Finalization of the proof of work systems such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round.
 
 ## High-Level Overview
+
+In Dfinity, every registered node can participate in producing blocks. But at each round, only a subset of the node produces the blocks. This greatly alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon. And only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period of time, it can know for sure that block proposal's chain is dead. since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
+
+The notarization process may look similar to a consensus process, but it only tries to reach consensus by producing one notarized block each round. It explicitly allows multiple notarized blocks, the consensus is reached overtime. This is exactly why Dfinity can be so fast.
+
 
 ## Open Participation
 
