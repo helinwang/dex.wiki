@@ -72,11 +72,10 @@ In the account based architecture, Patricia Trie is a database that saves the bl
 
 ## On-Chain Matching Engine
 
-A core benefit of a decentralized exchange is the funds is at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching engine could be setup off-chain by third parties. The off-chain matching engine will be an open standard, which means anyone can provide the matching service. This has several issues:
+A core benefit of a decentralized exchange is the funds at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching engine could be setup off-chain by third parties. The off-chain matching engine will be an open standard, which means anyone can provide the matching service. The off-chain matching engine has several issues:
 
-1. Centralization. The third party matching engine can censor orders, front run orders and have downtime.
-2. Reduced liquidity. The liquidity is spread across different matching service providers.
-
+Centralization. The third party matching engine can censor orders, front run orders and have downtime.
+Reduced liquidity. The liquidity is spread across different matching service providers.
 The on-chain matching engine does not have these problems but will have higher bandwidth and disk usages. However, the off-chain matching engine probably won't do an order of magnitude better. The placing order does not have to be on-chain, but canceling the order has to be on-chain. Otherwise, the third party matching service can exploit it at will, a severe risk for end users.
 
 The storage scalability problem can be solved by [discarding the finalized blocks](#discard-finalized-blocks). Blocks are used during chain reorganization and helping peers to sync. But with the finalization guarantee, chains whose tip is a finalized block will never reorg. And peers can do [fast sync](#fast-sync) or get the blocks from an archive node which has the full history. Thus nodes can safely discard the finalized blocks.
