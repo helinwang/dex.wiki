@@ -1,12 +1,12 @@
 **Contents**
-- Consensus Protocol
-  - Why Dfinity Protocol
-  - High-Level Overview
-- Blockchain State
-  - Account vs. Unspent Transaction Output
-  - On-Chain Matching Engine
-- Future Directions
-  - Validation Sharding and Scalable On-chain Order Book
+- [Consensus Protocol](#consensus-protocol)
+  - [Why Dfinity Consensus Protocol](#why-dfinity-consensus-protocol)
+  - [High-Level Overview](#high-level-overview)
+- [Blockchain State](#blockchain-state)
+  - [Account vs. Unspent Transaction Output](#account-vs-unspent-transaction-output)
+  - [On-Chain Matching Engine](#on-chain-matching-engine)
+- [Future Directions](#future-directions)
+  - [Validation Sharding and Scalable On-chain Order Book](#validation-sharding-and-scalable-on-chain-order-book)
   - Light Client
   - Fast Sync
   - Discard Finalized Blocks
