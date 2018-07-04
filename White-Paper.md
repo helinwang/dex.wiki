@@ -118,11 +118,11 @@ Furthermore, with validation sharding, we can use the trading pair as the shardi
 
 The basic idea is to download all the random beacon and block headers, and download the blockchain state N blocks ago, and do regular sync afterward. With a sufficiently large N (e.g., 1000), fast sync is very safe.
 
+The fast sync algorithm is similar to [Etherem's fast sync](https://github.com/ethereum/go-ethereum/pull/1889) with the difference that their algorithm downloads all the block bodies which make the disk consumption substantially larger. 
+
 ## Discard Finalized Blocks
 
-The fast sync algorithm is similar to [Etherem's fast sync](https://github.com/ethereum/go-ethereum/pull/1889) with the difference that their algorithm downloads all the block bodies which make the disk consumption substantially larger.
-
-Etherume needs the entire blockchain history because a high percentage of nodes does not use the fast sync, and it needs to support the Merkle Tree Proof based light clients. DEX can use fast sync by default and rely on a low percentage of archive nodes that archive all the blockchain history in case any client wants to do a full sync. With the different light client approach mentioned above, no Merkle Tree Proof is needed, so all full nodes other than archive nodes can discard finalized blocks to save disk space substantially.
+Etherume needs the entire blockchain history because a high percentage of nodes uses full sync so keeping the blockchain history helps the network's health, and it needs to support the Merkle Tree Proof based light clients. DEX can use fast sync by default and rely on a low percentage of archive nodes that archive all the blockchain history in case any client wants to do a full sync. With the different light client approach mentioned above, no Merkle Tree Proof is needed, so all full nodes other than archive nodes can discard finalized blocks to save disk space substantially.
 
 ## Routed P2P Network
 
