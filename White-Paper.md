@@ -14,9 +14,9 @@
 - [Future Directions](#future-directions)
   - [Validation Sharding](#validation-sharding)
   - [Scalable Light Client](#scalable-light-client)
-  - Fast Sync
-  - Discard Finalized Blocks
-  - P2P Network That Supports Unicast, Multicast and Broadcast
+  - [Fast Sync](#fast-sync)
+  - [Discard Finalized Blocks](#discard-finalized-blocks)
+  - [Routed P2P Network](#routed-p2p-network)
 
 # Consensus Protocol
 
@@ -115,5 +115,15 @@ As mentioned in [Validation Sharding](#validation-sharding), it's highly safe to
 This indeed cuts the network and CPU consumption of the light clients. We can do even better. With validation sharding, can use the trading pair as the sharding criteria: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized blocks from the shard which handles the trading pair they care about. Furthermore, the light client does not have to maintain the entire blockchain state. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a scalable on-demand on-chain order book.
 
 ## Fast Sync
+
+The basic idea is to download all the random beacon and block headers, and download the blockchain state N blocks ago, and do regular sync afterward. With a sufficiently large N (e.g., 1000), fast sync is very safe.
+
 ## Discard Finalized Blocks
-## P2P Network That Supports Unicast, Multicast and Broadcast
+
+The fast sync algorithm is similar to [Etherem's fast sync](https://github.com/ethereum/go-ethereum/pull/1889) with the difference that their algorithm downloads all the block bodies which make the disk consumption substantially larger.
+
+Etherume needs the entire blockchain history because a high percentage of nodes does not use the fast sync, and it needs to support the Merkle Tree Proof based light clients. DEX can use fast sync by default and few archive nodes archive all the blockchain history in case any client wants to do a full sync. With the different light client approach mentioned above, no Merkle Tree Proof is needed, so all full nodes other than archive nodes can discard finalized blocks to save disk space substantially.
+
+## Routed P2P Network
+
+To make the networking more efficient, we need a routed P2P network that supports unicast, multicast and broadcast. Because the consensus protocol, as well as the sharding mechanism, runs better with multicast. The Distributed Key Generation process runs better with unicast. Currently, my idea is to implement a routed networking library similar to how [Kademlia Distributed Hashtable](https://en.wikipedia.org/wiki/Kademlia) routes the traffic according to the node's hash identification.
