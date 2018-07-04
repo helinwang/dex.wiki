@@ -72,7 +72,14 @@ In the account based architecture, Patricia Trie is a database that saves the bl
 
 ## On-Chain Matching Engine
 
-A core benefit of a decentralized exchange is the funds is at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching engine could be setup off-chain by third parties. To avoid centralization risks, the off-chain matching engine must be an open standard, which means anyone can provide the matching engine service. This has several issues:
+A core benefit of a decentralized exchange is the funds is at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching engine could be setup off-chain by third parties. The off-chain matching engine will be an open standard, which means anyone can provide the matching service. This has several issues:
+
+1. Centralization. The third party matching engine can censor orders, front run orders and have downtime.
+2. Reduced liquidity. The liquidity is spread across different matching service providers.
+
+The on-chain matching engine does not have these problems but will have higher bandwidth and disk usages. However, the off-chain matching engine probably won't do an order of magnitude better. The placing order does not have to be on-chain, but canceling the order has to be on-chain. Otherwise, the third party matching service can exploit it at will, a severe risk for end users.
+
+The storage scalability problem can be solved by [discarding the finalized blocks](#discard-finalized-blocks). Blocks are used during chain reorganization and helping peers to sync. But with the finalization guarantee, chains whose tip is a finalized block will never reorg. And peers can do [fast sync](#fast-sync) or get the blocks from an archive node which has the full history. Thus nodes can safely discard the finalized blocks.
 
 # Future Directions
 
@@ -87,3 +94,8 @@ One powerful tool the Dfinity consensus protocol provides is once one notarized 
 We can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for placing an order), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized partial blocks from each shard will be merged by a global notarization group into a block.
 
 One interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized block from the shard which handles the trading pair they care about, making the networking scalable for light clients. Furthermore, the light client does not have to maintain the entire blockchain state as well. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a real-time on-chain order book.
+
+## Light Client
+## Fast Sync
+## Discard Finalized Blocks
+## P2P Network That Supports Unicast, Multicast and Broadcast
