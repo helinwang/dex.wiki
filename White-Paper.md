@@ -72,6 +72,8 @@ In the account based architecture, Patricia Trie is a database that saves the bl
 
 ## On-Chain Matching Engine
 
+A core benefit of a decentralized exchange is the funds is at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching engine could be setup off-chain by third parties. To avoid centralization risks, the off-chain matching engine must be an open standard, which means anyone can provide the matching engine service. This has several issues:
+
 # Future Directions
 
 ## Validation Sharding and Scalable On-chain Order Book
