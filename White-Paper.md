@@ -72,14 +72,19 @@ In the account based architecture, Patricia Trie is a database that saves the bl
 
 ## On-Chain Matching Engine
 
+### Why Not Off-chain Matching Engine
 A core benefit of a decentralized exchange is the funds at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching service could be setup off-chain by any third party. In my opinion, the off-chain matching engine has several issues:
 
 1. Centralization. The third party matching service can censor orders, front run orders and have downtime due to attack or internal error.
 2. Reduced liquidity. The liquidity is spread across different matching service providers.
 
+### On-chain Matching Engine Scalability
+
 The on-chain matching engine does not have these problems but will have higher bandwidth and disk usages. However, the off-chain matching engine will not do an order of magnitude better. The placing order does not have to be on-chain, but canceling the order has to be on-chain. Otherwise, the third party matching service can exploit it at will, a severe risk for end users.
 
 The storage scalability problem can be solved by [discarding the finalized blocks](#discard-finalized-blocks). Blocks are used during chain reorganization and helping peers to sync. But with the finalization guarantee, chains whose tip is a finalized block will never reorg. And peers can do [fast sync](#fast-sync) or get the blocks from an archive node which has the full block history. Thus a regular node can safely discard the finalized blocks.
+
+The network bandwidth scalability problem is hard to solve. One interesting observation is in a serialized place order transaction, the great majority of bytes is used for signature (64 bytes for an ECDSA signature), the price, quantity, sell side and market information are all small integers that can be compactly encoded using variable length integer. They also can have a good compression ratio due to the low information entropy. With this observation, we can go one step further than [Validation Sharding and Scalable On-chain Order Book](#validation-sharding-and-scalable-on-chain-order-book) which skips signature validation: the signature does not need to be transmitted at all. However, this requires that the notary provides a proof that the signatures are stored somewhere distributedly, which can be retrieved for validation when necessary.
 
 # Future Directions
 
