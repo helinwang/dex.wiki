@@ -107,6 +107,9 @@ We can partition the network into multiple shards for transaction validation (si
 One interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized block from the shard which handles the trading pair they care about, making the networking scalable for light clients. Furthermore, the light client does not have to maintain the entire blockchain state as well. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a real-time on-chain order book.
 
 ## Light Client
+
+Besides the privacy issues, the problem with the current Merkle Tree Proof based light client is that more light clients add more burden to the full nodes. More participants in the network should make the network scales better, not the reverse. The client clients should be able to help each other, even better, help the full nodes.
+
 ## Fast Sync
 ## Discard Finalized Blocks
 ## P2P Network That Supports Unicast, Multicast and Broadcast
