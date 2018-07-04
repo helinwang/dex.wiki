@@ -12,8 +12,8 @@
     - [Why Not Off-chain Matching Engine](#why-not-off-chain-matching-engine)
     - [On-chain Matching Engine Scalability](#on-chain-matching-engine-scalability)
 - [Future Directions](#future-directions)
-  - [Validation Sharding and Scalable On-chain Order Book](#validation-sharding-and-scalable-on-chain-order-book)
-  - Light Client
+  - [Validation Sharding](#validation-sharding)
+  - [Scalable Light Client](#scalable-light-client)
   - Fast Sync
   - Discard Finalized Blocks
   - P2P Network That Supports Unicast, Multicast and Broadcast
@@ -90,25 +90,29 @@ The on-chain matching engine does not have these problems but will have higher b
 
 The storage scalability problem can be solved by [discarding the finalized blocks](#discard-finalized-blocks). Blocks are used during chain reorganization and helping peers to sync. But with the finalization guarantee, chains whose tip is a finalized block will never reorg. And peers can do [fast sync](#fast-sync) or get the blocks from an archive node which has the full block history. Thus a regular node can safely discard the finalized blocks.
 
-The network bandwidth scalability problem is hard to solve. One interesting observation is in a serialized place order transaction, the great majority of bytes is used for signature (64 bytes for an ECDSA signature), the price, quantity, sell side and market information are all small integers that can be compactly encoded using variable length integer. They also have a good compression ratio due to the low information entropy. With this observation, we can go one step further than [Validation Sharding and Scalable On-chain Order Book](#validation-sharding-and-scalable-on-chain-order-book) which skips signature validation. The signature does not need to be transmitted to every full node at all. However, this requires that the shard notary group provides a proof that the signatures are stored somewhere distributedly, which can be retrieved for validation when requested.
+The network bandwidth scalability problem is hard to solve. One interesting observation is in a serialized place order transaction, the great majority of bytes is used for signature (64 bytes for an ECDSA signature), the price, quantity, sell side and market information are all small integers that can be compactly encoded using variable length integer. They also have a good compression ratio due to the low information entropy. With this observation, we can go one step further than [Validation Sharding](#validation-sharding) which skips signature validation. The signature does not need to be transmitted to every full node at all. However, this requires that the shard notary group provides a proof that the signatures are stored somewhere distributedly, which can be retrieved for validation when requested.
 
 # Future Directions
 
-## Validation Sharding and Scalable On-chain Order Book
+## Validation Sharding
 
 Signature verification is very slow, according to my [benchmark](https://github.com/helinwang/dex/issues/11), Ethereum's signature verification implementation can process 8200 verifications per second on a high-end CPU. Two orders of magnitudes slower than Binance's 1.4 million transactions per second. We will come nowhere close if there is no sharding involved.
 
 At the same time, sharding order matching is not easy. Different trading pairs share state: USDT balance is shared between BTC_USDT and ETH_USDT pairs. Given the complexity and [matching orders is extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching.
 
-One powerful tool the Dfinity consensus protocol provides is once one notarized block is received, one has great confidence on the validity of the block. Otherwise, 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block is valid without validating each transaction - a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
+One powerful tool the Dfinity consensus protocol provides is once one notarized block is received, one has great confidence on the validity of the block. Because the active notarization group and the group members are selected randomly, and 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block is valid without validating each transaction. As a safety measure, a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid.
 
-We can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for placing an order), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized partial blocks from each shard will be merged by a global notarization group into a block.
+With the fact that a regular full node does not have to validate transactions of the notarized block in mind (but the block notarization group still has to validate transactions), we can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for the requested action), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized partial blocks from each shard will be merged by a global notarization group into a block. The transactions are validated by the shard notarization group so the global notarization group does not have to validate each transaction.
 
-One interesting observation is the network can be sharded according to the trading pairs: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized block from the shard which handles the trading pair they care about, making the networking scalable for light clients. Furthermore, the light client does not have to maintain the entire blockchain state as well. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a real-time on-chain order book.
+Validation sharding also helps network scalability, the transactions can be broadcasted within the shard rather than globally. But even more important, it makes the light client scalable.
 
-## Light Client
+## Scalable Light Client
 
-Besides the privacy issues, the problem with the current Merkle Tree Proof based light client is that more light clients add more burden to the full nodes. More participants in the network should make the network scales better, not the reverse. The client clients should be able to help each other, even better, help the full nodes.
+Besides the privacy issues, the problem with the current Merkle Tree Proof based light client is that more light clients add more burden to the full nodes. More participants in the network should make the network scales better, not the reverse. The light clients should be able to help each other, even better, help the full nodes.
+
+As mentioned in [Validation Sharding](#validation-sharding), it's highly safe to trust all the transactions in a notarized block are valid, because the active notarization group, as well as the group members, are randomly selected, and the 400 group member's deposits are at stake. As a result, instead of verifying the Merkle Tree Proof, the light client verifies the notarization group signature. As long as the block header contains both transaction bodies' hash root and the transaction signatures' hash root, the transaction signatures do not need to be transmitted. And the light clients can help the full nodes by relaying the blocks without the transaction signatures.
+
+This indeed cuts the network and CPU consumption of the light clients. We can do even better. With validation sharding, can use the trading pair as the sharding criteria: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized blocks from the shard which handles the trading pair they care about. Furthermore, the light client does not have to maintain the entire blockchain state. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a scalable on-demand on-chain order book.
 
 ## Fast Sync
 ## Discard Finalized Blocks
