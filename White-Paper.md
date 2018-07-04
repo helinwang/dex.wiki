@@ -8,7 +8,7 @@
     - [Other Advantages](#other-advantages)
 - [Blockchain State](#blockchain-state)
   - [Account vs. Unspent Transaction Output](#account-vs-unspent-transaction-output)
-  - [On-Chain Matching Engine](#on-chain-matching-engine)
+  - [On-chain Matching Engine](#on-chain-matching-engine)
     - [Why Not Off-chain Matching Engine](#why-not-off-chain-matching-engine)
     - [On-chain Matching Engine Scalability](#on-chain-matching-engine-scalability)
 - [Future Directions](#future-directions)
@@ -76,7 +76,7 @@ Exchange requires complex functionality such as order matching and ICO. The UTXO
 
 In the account based architecture, Patricia Trie is a database that saves the blockchain states such as account balance and nonce. Transactions can be arbitrary functions that modify the database. DEX implements functions such as placing an order, issuing and sending token. From my experience, this model is easy for development and optimization since this database and transition mental model is what engineers familiar with. I did not implement ICO due to time constraint, but it would not be hard to implement with this model.
 
-## On-Chain Matching Engine
+## On-chain Matching Engine
 
 ### Why Not Off-chain Matching Engine
 A core benefit of a decentralized exchange is the funds at the user's custody. From this perspective, only the balance and transactions that swap the balances have to be on-chain. The matching service could be setup off-chain by any third party. In my opinion, the off-chain matching engine has several issues:
