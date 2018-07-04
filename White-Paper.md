@@ -104,7 +104,7 @@ One powerful tool the Dfinity consensus protocol provides is once one notarized 
 
 With the fact that a regular full node does not have to validate transactions of the notarized block in mind (but the block notarization group still has to validate transactions), we can partition the network into multiple shards for transaction validation (signature verification and verify the account has sufficient balance for the requested action), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized partial blocks from each shard will be merged by a global notarization group into a block. The transactions are validated by the shard notarization group so the global notarization group does not have to validate each transaction.
 
-Validation sharding also helps network scalability, the transactions can be broadcasted within the shard rather than globally. But even more important, it makes the light client scalable.
+Validation sharding also helps network scalability. The transactions can be broadcasted within the shard rather than globally. But even more important, it enables the light clients to only subscribe to the shard blocks produced by the shards that they are interested. Please see [Scalable Light Client](#scalable-light-client) for details.
 
 ## Scalable Light Client
 
@@ -112,7 +112,7 @@ Besides the privacy issues, the problem with the current Merkle Tree Proof based
 
 As mentioned in [Validation Sharding](#validation-sharding), it's highly safe to trust all the transactions in a notarized block are valid, because the active notarization group, as well as the group members, are randomly selected, and the 400 group member's deposits are at stake. As a result, instead of verifying the Merkle Tree Proof, the light client verifies the notarization group signature. As long as the block header contains both transaction bodies' hash root and the transaction signatures' hash root, the transaction signatures do not need to be transmitted. And the light clients can help the full nodes by relaying the blocks without the transaction signatures.
 
-This indeed cuts the network and CPU consumption of the light clients. We can do even better. With validation sharding, can use the trading pair as the sharding criteria: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized blocks from the shard which handles the trading pair they care about. Furthermore, the light client does not have to maintain the entire blockchain state. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a scalable on-demand on-chain order book.
+Not transmitting the transaction signatures indeed cuts the network and CPU consumption of the light clients but we can do even better. With validation sharding, use the trading pair as the sharding criteria: the transactions on a trading pair will only be proposed from its assigned shard. The light client only needs to observe the notarized blocks from the shard which handles the trading pair they care about. Furthermore, the light client does not have to maintain the entire blockchain state. It can simply trust the orders are valid, apply the order matching, and discard the executed orders by not performing the updates for the accounts which it does not care, making the validation and state transition scalable for light clients. In this way, the user can enjoy a scalable on-demand on-chain order book.
 
 ## Fast Sync
 
@@ -122,7 +122,7 @@ The basic idea is to download all the random beacon and block headers, and downl
 
 The fast sync algorithm is similar to [Etherem's fast sync](https://github.com/ethereum/go-ethereum/pull/1889) with the difference that their algorithm downloads all the block bodies which make the disk consumption substantially larger.
 
-Etherume needs the entire blockchain history because a high percentage of nodes does not use the fast sync, and it needs to support the Merkle Tree Proof based light clients. DEX can use fast sync by default and few archive nodes archive all the blockchain history in case any client wants to do a full sync. With the different light client approach mentioned above, no Merkle Tree Proof is needed, so all full nodes other than archive nodes can discard finalized blocks to save disk space substantially.
+Etherume needs the entire blockchain history because a high percentage of nodes does not use the fast sync, and it needs to support the Merkle Tree Proof based light clients. DEX can use fast sync by default and rely on a low percentage of archive nodes that archive all the blockchain history in case any client wants to do a full sync. With the different light client approach mentioned above, no Merkle Tree Proof is needed, so all full nodes other than archive nodes can discard finalized blocks to save disk space substantially.
 
 ## Routed P2P Network
 
