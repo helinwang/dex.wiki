@@ -1,6 +1,6 @@
 **Contents**
 - [Consensus Protocol](#consensus-protocol)
-  - [Why Dfinity Consensus Protocol](#why-dfinity-consensus-protocol)
+  - [Why DFINITY Consensus Protocol](#why-dfinity-consensus-protocol)
   - [High-Level Overview](#high-level-overview)
     - [Block Proposal and Block Notarization](#block-proposal-and-block-notarization)
     - [Random Beacon](#random-beacon)
@@ -20,29 +20,29 @@
 
 # Consensus Protocol
 
-DEX implements the Dfinity consensus protocol from scratch, feel free to refer to the [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf) for more details.
+DEX implements the DFINITY consensus protocol from scratch, feel free to refer to the [paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf) for more details.
 
-## Why Dfinity Consensus Protocol
+## Why DFINITY Consensus Protocol
 
 Fast block time and quick time to finalization are crucial for the exchange's user experience. Binance's "block time" and "time to finalization" are instant - the result of sound engineering and centralized service. How can a decentralized exchange match the high expectation set by the centralized exchanges?
 
-The slow block time comes from the fact that there are too many block producers. The block time cannot be reduced to very low. Otherwise, there will be too many forks. A simple solution is to delegate the block producing right to a small group, which collectively run a Byzantine fault tolerance (BFT) algorithm to reach consensus. Having selected nodes with special powers introduces centralization risk, exacerbated by the fact that BFT algorithm is interactive so that the group size cannot be too big. Dfinity has a fast block time (1s in their private testnet) but without these centralization risks.
+The slow block time comes from the fact that there are too many block producers. The block time cannot be reduced to very low. Otherwise, there will be too many forks. A simple solution is to delegate the block producing right to a small group, which collectively run a Byzantine fault tolerance (BFT) algorithm to reach consensus. Having selected nodes with special powers introduces centralization risk, exacerbated by the fact that BFT algorithm is interactive so that the group size cannot be too big. DFINITY has a fast block time (1s in their private testnet) but without these centralization risks.
 
-Finalization of the proof of work systems such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the Dfinity consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round.
+Finalization of the proof of work systems such as Bitcoin is likelihood based - there is always a small probability for reorganization however deep is the block buried. In the DFINITY consensus protocol, a transaction is finalized after three confirmations under normal operation. Normal operation is a likely event that happens when there is only one notarized block produced in the round.
 
 ## High-Level Overview
 
 ### Block Proposal and Block Notarization
 
-In Dfinity, every registered node can participate in producing blocks. But at each round, only a subset of the nodes produce the blocks, dramatically alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon, and only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period, it can know for sure that the block proposal's chain is dead. Since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
+In DFINITY, every registered node can participate in producing blocks. But at each round, only a subset of the nodes produce the blocks, dramatically alleviates the high block time problem. Additionally, a notarization concept is introduced. Only notarized blocks can be built upon, and only timely published block can be notarized. This means if a node received a proposed block but have not received the block notarization after a period, it can know for sure that the block proposal's chain is dead. Since without notarization, it can no longer be built upon. A consensus point is reached when there is only a single alive chain/chain prefix.
 
-The notarization process may look similar to a consensus process, but the consensus is reached if precisely one notarized block is produced. Producing multiple notarized blocks is intentionally tolerated, so the consensus can be reached overtime, rather than everyone has to reach consensus before moving on. This is why Dfinity can be so fast.
+The notarization process may look similar to a consensus process, but the consensus is reached if precisely one notarized block is produced. Producing multiple notarized blocks is intentionally tolerated, so the consensus can be reached overtime, rather than everyone has to reach consensus before moving on. This is why DFINITY can be so fast.
 
 ### Random Beacon
 
 Random beacon is another core innovation, it generates one random value at each round, selecting the active random beacon generation group, block proposing group and the notarization group for this round. The random value is derived from the group signature of last round's random beacon generation group.
 
-This is possible because the threshold BLS signature scheme is used. The t-of-n BLS threshold signature is unique, meaning whichever t signature shares out of the total of n signature shares are used to recover the group signature, the recovered signature will always be the same. Generating random number with threshold signature means that unless the majority of the group collude, no one can know the random number beforehand, and no one can forfeit the protocol knowing that the outcome is not in his favor.
+This is possible because the BLS threshold signature scheme is used. The t-of-n BLS threshold signature is unique, meaning whichever t signature shares out of the total of n signature shares are used to recover the group signature, the recovered signature will always be the same. Generating random number with threshold signature means that unless the majority of the group collude, no one can know the random number beforehand, and no one can forfeit the protocol knowing that the outcome is not in his favor.
 
 As mathematically proven in the paper, 400 is a group size that provides a very high level of safety confidence. The BLS threshold signature is viable because it's non-interactive, no multiple rounds of communication are required. Everyone broadcast its signature share, anyone with the threshold number of signature shares can recover the group signature.
 
@@ -62,7 +62,7 @@ There are more advantages especially well suited for exchange such as:
 
 - Eliminates selfish mining and nothing-at-stake attack: blocks cannot be withheld, only timely published can be notarized and built upon.
 
-Hope now you are as interested with this consensus protocol as I am. For details, please refer to the [Dfinity consensus paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
+Hope now you are as interested with this consensus protocol as I am. For details, please refer to the [DFINITY consensus paper](https://dfinity.org/pdf-viewer/library/dfinity-consensus.pdf).
 
 # Blockchain State
 
@@ -101,9 +101,9 @@ Signature verification is very slow, according to my [benchmark](https://github.
 
 At the same time, sharding order matching is not easy. Different trading pairs share state: USDT balance is shared between BTC_USDT and ETH_USDT pairs. Given the complexity and [matching orders is extremely fast](https://github.com/helinwang/dex/issues/11), we might not need to shard the order matching.
 
-One great guarantee the Dfinity consensus protocol provides is once one notarized block is received, one has high confidence on the validity of the block. Because the active notarization group and the group members are selected randomly, and 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block are valid without validating each transaction. As a safety measure, a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid and receive a reward.
+One great guarantee the DFINITY consensus protocol provides is once one notarized block is received, one has high confidence on the validity of the block. Because the active notarization group and the group members are selected randomly, and 400 (the group size) frozen deposits could be taken away as a punishment. One can trust all the transactions in the notarized block are valid without validating each transaction. As a safety measure, a fraction of the nodes can verify and report the notarized block if any of the transaction is invalid and receive a reward.
 
-A regular full node does not have to validate transactions of the notarized block, but the block notarization group still has to validate transactions. We can partition the network into multiple shards for transaction validation (signature verification and verify the account meets the required condition for the requested action), each shard will go through the block proposing and the notarization process same as the Dfinity consensus protocol. At last, the notarized shard blocks from each shard will be merged by a global notarization group into a block. The shard notarization group validates the transactions so the global notarization group does not have to validate each transaction.
+A regular full node does not have to validate transactions of the notarized block, but the block notarization group still has to validate transactions. We can partition the network into multiple shards for transaction validation (signature verification and verify the account meets the required condition for the requested action), each shard will go through the block proposing and the notarization process same as the DFINITY consensus protocol. At last, the notarized shard blocks from each shard will be merged by a global notarization group into a block. The shard notarization group validates the transactions so the global notarization group does not have to validate each transaction.
 
 Validation sharding not only increases computation scalability but also increases network scalability. The transactions can be broadcasted within the shard rather than globally. But even more important, it enables the light clients to only subscribe to the shard blocks produced by the shards that they are interested. Please see [Scalable Light Client](#scalable-light-client) for details.
 
